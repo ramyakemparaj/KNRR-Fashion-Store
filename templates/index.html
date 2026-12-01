@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}KNRR | Fashion, Your Way{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">THE NEW SEASON EDIT</p><h1>Wear your<br><em>own story.</em></h1><p>Fresh fits, timeless pieces and little details that make a look yours.</p><a class="btn dark" href="{{ url_for('products') }}">EXPLORE COLLECTION</a></div>
+  <div class="hero-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400" alt="Fashion collection"></div>
+  <div class="hero-note">STYLE THAT<br>FEELS LIKE YOU.</div>
+</section>
+<section class="section">
+  <div class="section-head"><div><p class="eyebrow">FIND YOUR LOOK</p><h2>Shop by category</h2></div><a class="text-link" href="{{ url_for('products') }}">VIEW ALL →</a></div>
+  <div class="category-grid">
+    <a class="category-card women" href="{{ url_for('products',category='Women') }}"><span>01 / WOMEN</span><strong>Everyday<br>statement.</strong><b>SHOP NOW ↗</b></a>
+    <a class="category-card men" href="{{ url_for('products',category='Men') }}"><span>02 / MEN</span><strong>Made for<br>your moves.</strong><b>SHOP NOW ↗</b></a>
+    <a class="category-card kids" href="{{ url_for('products',category='Kids') }}"><span>03 / KIDS</span><strong>Little looks,<br>big energy.</strong><b>SHOP NOW ↗</b></a>
+  </div>
+</section>
+<section class="section soft-section"><div class="section-head"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Trending right now</h2></div><a class="text-link" href="{{ url_for('products') }}">SHOP ALL →</a></div>
+  <div class="product-grid">{% for product in featured %}{% include "_product_card.html" %}{% else %}<p>No products yet. Add products from the admin panel.</p>{% endfor %}</div>
+</section>
+<section class="promo"><p class="eyebrow">THE KNRR PROMISE</p><h2>Good style. Easy shopping.</h2><p>Explore your favourites, save your picks and keep your wardrobe feeling fresh.</p><a class="btn light-btn" href="{{ url_for('products') }}">START SHOPPING</a></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+<article class="product-card">
+  <a class="product-image" href="{{ url_for('product_detail',product_id=product.id) }}"><img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy"><span class="quick-label">KNRR EDIT</span></a>
+  <div class="product-info"><div><p class="product-category">{{ product.category }}</p><a class="product-name" href="{{ url_for('product_detail',product_id=product.id) }}">{{ product.name }}</a></div><div class="price">₹{{ "%.0f"|format(product.price) }} {% if product.old_price > product.price %}<del>₹{{ "%.0f"|format(product.old_price) }}</del>{% endif %}</div></div>
+  <div class="card-actions"><a href="{{ url_for('product_detail',product_id=product.id) }}">VIEW DETAILS</a><form method="post" action="{{ url_for('wishlist_toggle',product_id=product.id) }}"><button title="Add to wishlist">♡</button></form></div>
+</article>
